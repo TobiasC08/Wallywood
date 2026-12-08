@@ -7,8 +7,10 @@ if (app === null) {
 }
 
 app.innerHTML = `
-  <div id="header"></div>
-  <div id="navigation"></div>
+  <div class="top-bar">
+    <div id="header"></div>
+    <div id="navigation"></div>
+  </div>
   <div id="pageContent"></div>
   <div id="footer"></div>
 `;

@@ -1,6 +1,7 @@
 export const showPage = (heading, text, currentPage, posters) => {
   let posterCards = "";
   let pageContent = `<p>${text}</p>`;
+  let homeBanner = "";
 
   for (const poster of posters) {
     posterCards += `
@@ -11,6 +12,16 @@ export const showPage = (heading, text, currentPage, posters) => {
         <p>${poster.price} kr.</p>
         <a href="#details">Se detaljer</a>
       </article>
+    `;
+  }
+
+  if (currentPage === "#home") {
+    homeBanner = `
+      <img
+        class="home-banner"
+        src="assets/img/700215820f4281bb96ff3bf39fb0eae573e60297.png"
+        alt="Røde teatergardiner"
+      >
     `;
   }
 
@@ -36,6 +47,7 @@ export const showPage = (heading, text, currentPage, posters) => {
 
   return `
     <main>
+      ${homeBanner}
       <h1>${heading}</h1>
       ${pageContent}
       ${posterCards}
