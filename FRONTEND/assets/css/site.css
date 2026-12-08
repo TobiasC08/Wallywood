@@ -5,10 +5,16 @@ body {
 }
 
 #app {
+  display: flex;
+  flex-direction: column;
   width: 80%;
   min-height: 100vh;
   margin: 0 auto;
   background-color: white;
+}
+
+#pageContent {
+  flex: 1;
 }
 
 header {
@@ -40,4 +46,97 @@ nav a.active {
 
 main {
   padding: 20px;
+}
+
+.site-footer {
+  margin-top: auto;
+  color: #333333;
+  font-size: 10px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  min-height: 55px;
+  padding: 8px 20px;
+  border-top: 1px solid #bd8067;
+}
+
+.footer-address,
+.footer-contact {
+  flex: 1;
+}
+
+.footer-address strong {
+  color: #bd5b37;
+}
+
+.footer-content p {
+  margin: 3px 0;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 5px;
+}
+
+.footer-socials span {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  background-color: #cccccc;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.footer-bottom {
+  height: 8px;
+  background-color: #222222;
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-content img {
+  width: 335px;
+  max-width: 40%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  #app {
+    width: 100%;
+  }
+
+  .site-footer {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-wrap: wrap;
+  }
+
+  .footer-socials {
+    width: 100%;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-content img {
+    max-width: 100%;
+  }
 }

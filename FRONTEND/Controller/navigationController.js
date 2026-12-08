@@ -1,13 +1,5 @@
-import { showHeader } from "../View/headerView.js";
 import { showNavigation } from "../View/navigationView.js";
-import { showPage } from "../View/pageView.js";
-import { getPosters } from "../Model/posterModel.js";
-
-const app = document.querySelector("#app");
-
-if (app === null) {
-  throw new Error('Could not find the element with id "app".');
-}
+import { renderPage } from "./pageController.js";
 
 const pages = {
   "#home": {
@@ -28,7 +20,7 @@ const pages = {
   "#about": {
     title: "Om os | Wallywood",
     heading: "Om os",
-    text: "Læs mere om Wallywood.",
+    text: "",
   },
   "#contact": {
     title: "Kontakt os | Wallywood",
@@ -42,7 +34,7 @@ const pages = {
   },
 };
 
-const showCurrentPage = async () => {
+const showCurrentPage = () => {
   let currentPage = window.location.hash;
 
   if (currentPage === "") {
@@ -55,32 +47,15 @@ const showCurrentPage = async () => {
     currentPage = "#home";
     pageInfo = pages["#home"];
   }
-  const { title, heading, text } = pageInfo;
 
-  document.title = title;
-  app.innerHTML =
-    showHeader() +
-    showNavigation(currentPage) +
-    showPage(heading, text, currentPage, []);
+  const navigation = document.querySelector("#navigation");
 
-  if (currentPage === "#posters") {
-    try {
-      const posters = await getPosters();
-
-      if (window.location.hash === "#posters") {
-        app.innerHTML =
-          showHeader() +
-          showNavigation(currentPage) +
-          showPage(heading, text, currentPage, posters);
-      }
-    } catch (error) {
-      console.error(error);
-
-      if (window.location.hash === "#posters") {
-        app.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
-      }
-    }
+  if (navigation === null) {
+    throw new Error('Could not find the element with id "navigation".');
   }
+
+  navigation.innerHTML = showNavigation(currentPage);
+  renderPage(pageInfo, currentPage);
 };
 
 export const initNavigation = () => {
