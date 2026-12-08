@@ -29,21 +29,21 @@ type Poster = {
 
 const seed = async () => {
   // readFileSync læser filen som tekst, og JSON.parse laver teksten om til data.
-  const users = JSON.parse(readFileSync("./prisma/data/user.json", "utf-8"));
+  const users = JSON.parse(readFileSync("./BACKEND/prisma/data/user.json", "utf-8"));
   const genres: Genre[] = JSON.parse(
-    readFileSync("./prisma/data/genre.json", "utf-8")
+    readFileSync("./BACKEND/prisma/data/genre.json", "utf-8")
   );
   const posters: Poster[] = JSON.parse(
-    readFileSync("./prisma/data/poster.json", "utf-8")
+    readFileSync("./BACKEND/prisma/data/poster.json", "utf-8")
   );
   const genrePosterRelations = JSON.parse(
-    readFileSync("./prisma/data/genrePosterRel.json", "utf-8")
+    readFileSync("./BACKEND/prisma/data/genrePosterRel.json", "utf-8")
   );
   const cartLines = JSON.parse(
-    readFileSync("./prisma/data/cartLines.json", "utf-8")
+    readFileSync("./BACKEND/prisma/data/cartLines.json", "utf-8")
   );
   const userRatings = JSON.parse(
-    readFileSync("./prisma/data/userRatings.json", "utf-8")
+    readFileSync("./BACKEND/prisma/data/userRatings.json", "utf-8")
   );
 
   // Sletter først relationerne og derefter dataene, de peger på.
