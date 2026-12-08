@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { userController } from "../controllers/userController.ts";
+import { userController } from "../controllers/userController.js";
 import { authController } from "../controllers/authController.js";
 import { Role } from "../src/generated/prisma/client.js";
 

@@ -10,7 +10,7 @@
     "better-sqlite3@13.2.0": true
   },
   "scripts": {
-    "dev": "tsx watch ./src/index.ts",
+    "dev": "tsx watch ./BACKEND/src/index.ts",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "npx prisma studio --url \"file://./wallywood.db\"",
     "prisma:seed": "npx prisma db seed"
