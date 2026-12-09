@@ -1,13 +1,10 @@
 import { showGenreMenu } from "./genreMenuView.js";
 
-// Bygger plakatsiden: genre-menu til venstre og plakater til højre
-export const showPosterList = (genres, genre) => {
+// Bygger kun plakatkortene (bruges igen, når der sorteres)
+export const showPosterCards = (posters) => {
   let posterCards = "";
 
-  // Hver kobling i genreRelations har en plakat inde i sig
-  for (const relation of genre.genreRelations) {
-    const poster = relation.poster;
-
+  for (const poster of posters) {
     // Laver prisen om til dansk format, fx "70" → "70,00"
     const price = Number(poster.price).toFixed(2).replace(".", ",");
 
@@ -26,13 +23,31 @@ export const showPosterList = (genres, genre) => {
     `;
   }
 
+  return posterCards;
+};
+
+// Bygger plakatsiden: genre-menu til venstre og plakater til højre
+export const showPosterList = (genres, genre, posters) => {
   return `
     <section class="poster-page">
       ${showGenreMenu(genres, genre.id)}
 
       <div class="poster-list">
-        <h2>${genre.title} - ${genre.genreRelations.length} plakater</h2>
-        <div class="poster-grid">${posterCards}</div>
+        <div class="poster-list-top">
+          <h2>${genre.title} - ${posters.length} plakater</h2>
+
+          <!-- Dropdown til sortering -->
+          <select id="sortSelect">
+            <option value="">Sorter efter</option>
+            <option value="name-asc">Navn (A-Å)</option>
+            <option value="name-desc">Navn (Å-A)</option>
+            <option value="price-asc">Pris (lav-høj)</option>
+            <option value="price-desc">Pris (høj-lav)</option>
+          </select>
+        </div>
+
+        <!-- id="posterGrid", så vi kan bygge kortene igen efter sortering -->
+        <div id="posterGrid" class="poster-grid">${showPosterCards(posters)}</div>
       </div>
     </section>
   `;

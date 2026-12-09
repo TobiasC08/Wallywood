@@ -435,6 +435,31 @@ main h1 {
   height: auto;
 }
 
+/* ---------- Sorter efter ---------- */
+
+/* Overskriften til venstre og dropdown'en til højre på samme linje */
+.poster-list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Fjerner den nederste margin, så de to står pænt på linje */
+.poster-list-top h2 {
+  margin: 0;
+}
+
+/* Lille, lys dropdown som i designet */
+#sortSelect {
+  width: 160px;
+  padding: 3px 5px;
+  border: 1px solid #cccccc;
+  background-color: #eeeeee;
+  color: #666666;
+  font-size: 11px;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;

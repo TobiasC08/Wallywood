@@ -5,9 +5,9 @@ import { showPage } from "../View/pageView.js";
 // Importerer funktionen, der henter plakater fra backend.
 import { getPosters } from "../Model/posterModel.js";
 import { showHomePosters } from "../View/homeView.js";
-import { getRandomPosters } from "./posterController.js";
+import { getRandomPosters, sortPosters } from "./posterController.js";
 import { getGenres, getGenre } from "../Model/genreModel.js";
-import { showPosterList } from "../View/posterListView.js";
+import { showPosterList, showPosterCards } from "../View/posterListView.js";
 import { getPoster } from "../Model/posterModel.js";
 import { showPosterDetails } from "../View/detailsView.js";
 
@@ -102,7 +102,24 @@ export const renderPage = async (pageInfo, currentPage, id) => {
     // Henter den valgte genre med dens plakater
     const genre = await getGenre(genreId);
 
-    main.innerHTML += showPosterList(genres, genre);
+    // Laver en liste med kun plakaterne (uden koblingerne)
+    const posters = [];
+
+    for (const relation of genre.genreRelations) {
+      posters.push(relation.poster);
+    }
+
+    main.innerHTML += showPosterList(genres, genre, posters);
+
+    // Finder dropdown'en og plakat-gitteret, som lige er blevet bygget
+    const sortSelect = document.querySelector("#sortSelect");
+    const posterGrid = document.querySelector("#posterGrid");
+
+    // Når brugeren vælger noget i dropdown'en: sortér og byg kortene igen
+    sortSelect.addEventListener("change", () => {
+      const sortedPosters = sortPosters(posters, sortSelect.value);
+      posterGrid.innerHTML = showPosterCards(sortedPosters);
+    });
   } catch (error) {
     console.error(error);
     main.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
