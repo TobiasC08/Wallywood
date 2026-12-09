@@ -18,13 +18,15 @@ export const showPage = (heading, text, currentPage, posters) => {
 //   HOME PAGE
   if (currentPage === "#home") {
     homeBanner = `
-      <img
-        class="home-banner"
-        src="assets/img/700215820f4281bb96ff3bf39fb0eae573e60297.png"
-        alt="Røde teatergardiner"
-      >
+      ...
     `;
     // Forsiden skal ikke vise teksten "Find plakater til dit hjem." (ikke i designet)
+    pageContent = "";
+  }
+
+//   PLAKATER PAGE
+  if (currentPage === "#posters") {
+    // Plakatsiden skal ikke vise teksten under overskriften (ikke i designet)
     pageContent = "";
   }
 
