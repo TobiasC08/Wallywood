@@ -7,6 +7,8 @@ import { prisma } from "./generated/prisma/prisma.js";
 import { authRouter } from "../routes/authRouter.js";
 import { genreRouter } from "../routes/genreRouter.js";
 import { posterRouter } from "../routes/posterRouter.js";
+// cors – lader frontend på en anden adresse (Live Server) hente data fra API'et
+import cors from "cors";
 
 // Indlæser variablerne fra .env
 dotenv.config()
@@ -15,6 +17,9 @@ const port = process.env.SERVERPORT ?? 3000
 
 // Opretter Express-appen
 const app = express()
+
+// Tillader at frontend (fx 127.0.0.1:5500) må hente data fra API'et
+app.use(cors());
 
 app.use(express.json());
 

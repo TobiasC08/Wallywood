@@ -2,6 +2,8 @@ import { showHeader } from "../View/headerView.js";
 import { showFooter } from "../View/footerView.js";
 import { showPage } from "../View/pageView.js";
 import { getPosters } from "../Model/posterModel.js";
+import { showHomePosters } from "../View/homeView.js";
+import { getRandomPosters } from "./posterController.js";
 
 export const renderPage = async (pageInfo, currentPage) => {
   // Finder de elementer, hvor headeren og sidens indhold skal vises.
@@ -20,6 +22,24 @@ export const renderPage = async (pageInfo, currentPage) => {
   header.innerHTML = showHeader();
   pageContent.innerHTML = showPage(heading, text, currentPage, []);
   footer.innerHTML = showFooter();
+
+    // På forsiden: hent alle plakater, vælg 4 tilfældige og vis dem
+  if (currentPage === "#home") {
+    try {
+      const posters = await getPosters();
+      const randomPosters = getRandomPosters(posters);
+
+      // Lægger kortene ind i <main>, under banneret og overskriften
+      const main = pageContent.querySelector("main");
+      main.innerHTML += showHomePosters(randomPosters);
+    } catch (error) {
+      console.error(error);
+      pageContent.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
+    }
+
+    // Stopper her, så plakatsidens kode ikke også kører
+    return;
+  }
 
   // Plakater skal kun hentes, når plakatsiden vises.
   if (currentPage !== "#posters") {
