@@ -15,6 +15,7 @@ export const showPage = (heading, text, currentPage, posters) => {
     `;
   }
 
+//   HOME PAGE
   if (currentPage === "#home") {
     homeBanner = `
       <img
@@ -25,6 +26,9 @@ export const showPage = (heading, text, currentPage, posters) => {
     `;
   }
 
+
+
+//   ABOUT US PAGE
   if (currentPage === "#about") {
     pageContent = `
       <section class="about-content">
@@ -45,6 +49,64 @@ export const showPage = (heading, text, currentPage, posters) => {
     `;
   }
 
+
+//   KONTAKT PAGE
+  if (currentPage === "#contact") {
+    pageContent = `
+      <form class="contact-form">
+        <label for="contact-name">Dit navn: <span>*</span></label>
+        <input id="contact-name" name="name" type="text" placeholder="Indtast dit navn" required>
+
+        <label for="contact-email">Din email: <span>*</span></label>
+        <input id="contact-email" name="email" type="email" placeholder="Indtast din email" required>
+
+        <label for="contact-message">Din besked: <span>*</span></label>
+        <textarea id="contact-message" name="message" placeholder="Indtast en besked" required></textarea>
+
+        <div class="contact-buttons">
+          <button type="submit">Send</button>
+          <button type="reset">Annuller</button>
+        </div>
+        <p class="contact-status" aria-live="polite"></p>
+      </form>
+    `;
+  }
+
+
+//   LOGIN PAGE
+  if (currentPage === "#login") {
+    pageContent = `
+      <form class="login-form">
+        <label for="login-email">Din email: <span>*</span></label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          placeholder="Indtast din email"
+          required
+        >
+
+        <label for="login-password">Din adgangskode: <span>*</span></label>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          placeholder="Indtast din adgangskode"
+          required
+        >
+
+        <div class="login-buttons">
+          <button type="submit">Login</button>
+          <button type="reset">Annuller</button>
+        </div>
+
+        <div class="login-links">
+          <a href="#login">Glemt adgangskode?</a>
+          <a href="#login">Opret profil</a>
+        </div>
+      </form>
+    `;
+  }
   return `
     <main>
       ${homeBanner}

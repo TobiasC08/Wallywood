@@ -1,16 +1,21 @@
+// Importerer funktioner, der viser header, footer og sidens indhold.
 import { showHeader } from "../View/headerView.js";
 import { showFooter } from "../View/footerView.js";
 import { showPage } from "../View/pageView.js";
+// Importerer funktionen, der henter plakater fra backend.
 import { getPosters } from "../Model/posterModel.js";
 import { showHomePosters } from "../View/homeView.js";
 import { getRandomPosters } from "./posterController.js";
 
+// Viser en side ud fra sidens information og den aktuelle adresse.
+// async gør det muligt at vente på plakaterne fra backend.
 export const renderPage = async (pageInfo, currentPage) => {
   // Finder de elementer, hvor headeren og sidens indhold skal vises.
   const header = document.querySelector("#header");
   const pageContent = document.querySelector("#pageContent");
   const footer = document.querySelector("#footer");
 
+  // Stopper med en fejl, hvis sidens layout mangler et af elementerne.
   if (header === null || pageContent === null || footer === null) {
     throw new Error("Could not find the page layout elements.");
   }
@@ -18,23 +23,38 @@ export const renderPage = async (pageInfo, currentPage) => {
   // Henter sidens titel, overskrift og tekst fra pageInfo.
   const { title, heading, text } = pageInfo;
 
+  // Opdaterer browserens faneblad og viser sidens fælles dele.
   document.title = title;
   header.innerHTML = showHeader();
   pageContent.innerHTML = showPage(heading, text, currentPage, []);
   footer.innerHTML = showFooter();
 
-    // På forsiden: hent alle plakater, vælg 4 tilfældige og vis dem
+  // Kontaktformularen kan ikke sende beskeder, før den kobles til en server.
+  const contactForm = document.querySelector(".contact-form");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+      // Forhindrer formularen i at genindlæse siden.
+      event.preventDefault();
+      contactForm.querySelector(".contact-status").textContent =
+        "Beskeden er ikke sendt endnu, fordi formularen ikke er koblet til en server.";
+    });
+  }
+
+  // På forsiden: hent alle plakater, vælg 4 tilfældige og vis dem
   if (currentPage === "#home") {
+    // Finder <main>, så kortene (eller fejlen) kommer ind i den hvide boks
+    const main = pageContent.querySelector("main");
+
     try {
       const posters = await getPosters();
       const randomPosters = getRandomPosters(posters);
 
       // Lægger kortene ind i <main>, under banneret og overskriften
-      const main = pageContent.querySelector("main");
       main.innerHTML += showHomePosters(randomPosters);
     } catch (error) {
       console.error(error);
-      pageContent.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
+      main.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
     }
 
     // Stopper her, så plakatsidens kode ikke også kører
@@ -47,18 +67,17 @@ export const renderPage = async (pageInfo, currentPage) => {
   }
 
   try {
+    // Venter på at plakaterne bliver hentet fra backend.
     const posters = await getPosters();
 
-    // Viser kun svaret, hvis brugeren stadig er på plakatsiden.
-    if (window.location.hash === "#posters") {
-      pageContent.innerHTML = showPage(heading, text, currentPage, posters);
-    }
+    // Viser plakaterne på siden.
+    pageContent.innerHTML = showPage(heading, text, currentPage, posters);
   } catch (error) {
+    // Viser fejlen i konsollen, hvis plakaterne ikke kan hentes.
     console.error(error);
 
-    if (window.location.hash === "#posters") {
-      pageContent.innerHTML +=
-        "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
-    }
+    // Viser en fejlbesked på siden.
+    pageContent.innerHTML +=
+      "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
   }
 };
