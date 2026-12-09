@@ -259,6 +259,96 @@ main h1 {
   padding: 3px 6px;
 }
 
+/* ---------- Plakatsiden ---------- */
+
+/* Menu til venstre, plakater til højre */
+.poster-page {
+  display: flex;
+  gap: 25px;
+}
+
+/* Venstre side: Filtre */
+.poster-filters {
+  width: 150px;
+  padding-right: 20px;
+  border-right: 1px solid #bd8067;
+}
+
+.poster-filters h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.poster-filters h3 {
+  margin: 10px 0 5px;
+  font-size: 12px;
+}
+
+/* Fjerner prikkerne foran genrerne */
+.poster-filters ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poster-filters a {
+  color: #333333;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* Den valgte genre er orange */
+.poster-filters a.active {
+  color: #bd5b37;
+}
+
+/* Højre side: plakaterne */
+.poster-list {
+  flex: 1;
+}
+
+.poster-list h2 {
+  margin: 0 0 15px;
+  font-size: 16px;
+}
+
+/* 3 plakater pr. række (som i designet) */
+.poster-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+}
+
+.poster-card {
+  text-align: center;
+}
+
+.poster-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.poster-card h3 {
+  margin: 5px 0 2px;
+  font-size: 12px;
+}
+
+.poster-card p {
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+
+/* "Læg i kurv" ser ud som de andre knapper */
+.cart-button {
+  padding: 4px 12px;
+  border: 1px solid #8a6a5c;
+  border-radius: 3px;
+  background-color: #d9b8a8;
+  font-size: 11px;
+  cursor: pointer;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;
@@ -300,5 +390,18 @@ main h1 {
 
   .about-content img {
     max-width: 100%;
+  }
+    /* Mobil: menuen over plakaterne, og 2 plakater pr. række */
+  .poster-page {
+    flex-direction: column;
+  }
+
+  .poster-filters {
+    width: 100%;
+    border-right: none;
+  }
+
+  .poster-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }

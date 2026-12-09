@@ -22,6 +22,14 @@ class GenreController {
     try {
       const genre = await prisma.genres.findUnique({
         where: { id },
+        // Tager genrens plakater med (via koblingstabellen genrePosterRel)
+        include: {
+          genreRelations: {
+            include: {
+              poster: true,
+            },
+          },
+        },
       });
 
       if (!genre) {

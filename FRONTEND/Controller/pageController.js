@@ -6,10 +6,12 @@ import { showPage } from "../View/pageView.js";
 import { getPosters } from "../Model/posterModel.js";
 import { showHomePosters } from "../View/homeView.js";
 import { getRandomPosters } from "./posterController.js";
+import { getGenres, getGenre } from "../Model/genreModel.js";
+import { showPosterList } from "../View/posterListView.js";
 
 // Viser en side ud fra sidens information og den aktuelle adresse.
 // async gør det muligt at vente på plakaterne fra backend.
-export const renderPage = async (pageInfo, currentPage) => {
+export const renderPage = async (pageInfo, currentPage, id) => {
   // Finder de elementer, hvor headeren og sidens indhold skal vises.
   const header = document.querySelector("#header");
   const pageContent = document.querySelector("#pageContent");
@@ -61,23 +63,27 @@ export const renderPage = async (pageInfo, currentPage) => {
     return;
   }
 
-  // Plakater skal kun hentes, når plakatsiden vises.
+   // Plakatsiden: stop her, hvis vi er på en anden side
   if (currentPage !== "#posters") {
     return;
   }
 
+  // Finder <main>, så indholdet kommer ind i den hvide boks
+  const main = pageContent.querySelector("main");
+
   try {
-    // Venter på at plakaterne bliver hentet fra backend.
-    const posters = await getPosters();
+    // Henter alle genrer til menuen
+    const genres = await getGenres();
 
-    // Viser plakaterne på siden.
-    pageContent.innerHTML = showPage(heading, text, currentPage, posters);
+    // Er der et id i URL'en? Ellers bruges den første genre
+    const genreId = id ? id : genres[0].id;
+
+    // Henter den valgte genre med dens plakater
+    const genre = await getGenre(genreId);
+
+    main.innerHTML += showPosterList(genres, genre);
   } catch (error) {
-    // Viser fejlen i konsollen, hvis plakaterne ikke kan hentes.
     console.error(error);
-
-    // Viser en fejlbesked på siden.
-    pageContent.innerHTML +=
-      "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
+    main.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
   }
 };

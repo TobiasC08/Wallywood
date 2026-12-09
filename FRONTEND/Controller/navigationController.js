@@ -35,11 +35,14 @@ const pages = {
 };
 
 const showCurrentPage = () => {
-  let currentPage = window.location.hash;
+  let hash = window.location.hash;
 
-  if (currentPage === "") {
-    currentPage = "#home";
+  if (hash === "") {
+    hash = "#home";
   }
+
+  // Deler hashen op i side og id, fx "#posters/9" → "#posters" og "9"
+  let [currentPage, id] = hash.split("/");
 
   let pageInfo = pages[currentPage];
 
@@ -55,7 +58,8 @@ const showCurrentPage = () => {
   }
 
   navigation.innerHTML = showNavigation(currentPage);
-  renderPage(pageInfo, currentPage);
+  // Sender også id'et med, så siden ved hvilken genre (eller plakat) der er valgt
+  renderPage(pageInfo, currentPage, id);
 };
 
 export const initNavigation = () => {
