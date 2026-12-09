@@ -14,7 +14,7 @@ const pages = {
   },
   "#details": {
     title: "Plakatdetaljer | Wallywood",
-    heading: "Plakatdetaljer",
+    heading: "Plakater",
     text: "Vælg en plakat for at se dens detaljer.",
   },
   "#about": {

@@ -24,8 +24,7 @@ export const showPage = (heading, text, currentPage, posters) => {
     pageContent = "";
   }
 
-//   PLAKATER PAGE
-  if (currentPage === "#posters") {
+  if (currentPage === "#posters" || currentPage === "#details") {
     // Plakatsiden skal ikke vise teksten under overskriften (ikke i designet)
     pageContent = "";
   }

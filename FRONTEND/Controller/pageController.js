@@ -8,6 +8,8 @@ import { showHomePosters } from "../View/homeView.js";
 import { getRandomPosters } from "./posterController.js";
 import { getGenres, getGenre } from "../Model/genreModel.js";
 import { showPosterList } from "../View/posterListView.js";
+import { getPoster } from "../Model/posterModel.js";
+import { showPosterDetails } from "../View/detailsView.js";
 
 // Viser en side ud fra sidens information og den aktuelle adresse.
 // async gør det muligt at vente på plakaterne fra backend.
@@ -57,6 +59,25 @@ export const renderPage = async (pageInfo, currentPage, id) => {
     } catch (error) {
       console.error(error);
       main.innerHTML += "<p>Kunne ikke hente plakater. Kontrollér backend og CORS.</p>";
+    }
+
+    // Stopper her, så plakatsidens kode ikke også kører
+    return;
+  }
+
+    // Detaljesiden: hent genrerne og den valgte plakat, og vis dem
+  if (currentPage === "#details") {
+    const main = pageContent.querySelector("main");
+
+    try {
+      const genres = await getGenres();
+      // id kommer fra URL'en, fx #details/5 → "5"
+      const poster = await getPoster(id);
+
+      main.innerHTML += showPosterDetails(genres, poster);
+    } catch (error) {
+      console.error(error);
+      main.innerHTML += "<p>Kunne ikke hente plakaten.</p>";
     }
 
     // Stopper her, så plakatsidens kode ikke også kører
