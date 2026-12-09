@@ -45,6 +45,27 @@ export const showPage = (heading, text, currentPage, posters) => {
     `;
   }
 
+  if (currentPage === "#contact") {
+    pageContent = `
+      <form class="contact-form">
+        <label for="contact-name">Dit navn: <span>*</span></label>
+        <input id="contact-name" name="name" type="text" placeholder="Indtast dit navn" required>
+
+        <label for="contact-email">Din email: <span>*</span></label>
+        <input id="contact-email" name="email" type="email" placeholder="Indtast din email" required>
+
+        <label for="contact-message">Din besked: <span>*</span></label>
+        <textarea id="contact-message" name="message" placeholder="Indtast en besked" required></textarea>
+
+        <div class="contact-buttons">
+          <button type="submit">Send</button>
+          <button type="reset">Annuller</button>
+        </div>
+        <p class="contact-status" aria-live="polite"></p>
+      </form>
+    `;
+  }
+
   return `
     <main>
       ${homeBanner}
