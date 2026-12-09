@@ -24,6 +24,8 @@ export const showPage = (heading, text, currentPage, posters) => {
         alt="Røde teatergardiner"
       >
     `;
+    // Forsiden skal ikke vise teksten "Find plakater til dit hjem." (ikke i designet)
+    pageContent = "";
   }
 
 
@@ -107,10 +109,13 @@ export const showPage = (heading, text, currentPage, posters) => {
       </form>
     `;
   }
+  // Forsiden har ingen <h1> i designet – alle andre sider viser deres overskrift
+  const pageHeading = currentPage === "#home" ? "" : `<h1>${heading}</h1>`;
+
   return `
     <main>
       ${homeBanner}
-      <h1>${heading}</h1>
+      ${pageHeading}
       ${pageContent}
       ${posterCards}
     </main>
