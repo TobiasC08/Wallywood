@@ -77,35 +77,39 @@ main h1 {
   object-fit: cover;
 }
 
-.contact-form {
-  width: 220px;
+.contact-form,
+.login-form {
+  width: 320px;
   max-width: 100%;
-  font-size: 10px;
+  font-size: 13px;
 }
 
-.contact-form label {
+.contact-form label,
+.login-form label {
   display: block;
-  margin: 8px 0 3px;
+  margin: 12px 0 5px;
 }
 
-.contact-form label span {
+.contact-form label span,
+.login-form label span {
   color: #bd5b37;
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.login-form input {
   box-sizing: border-box;
   width: 100%;
-  padding: 5px;
+  padding: 8px;
   border: 0;
   border-top: 1px solid #e3cfc7;
   background-color: #f7f5f4;
   font-family: Arial, sans-serif;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .contact-form textarea {
-  height: 75px;
+  height: 100px;
   resize: none;
 }
 
@@ -116,44 +120,17 @@ main h1 {
 }
 
 .contact-buttons button {
-  width: 68px;
-  padding: 4px;
+  width: 84px;
+  padding: 7px;
   border: 1px solid #9c7d72;
   border-radius: 3px;
   background-color: #d7beb4;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .contact-status {
   margin-top: 8px;
-}
-
-/* login page */
-.login-form {
-  width: 220px;
-  max-width: 100%;
-  font-size: 10px;
-}
-
-.login-form label {
-  display: block;
-  margin: 8px 0 3px;
-}
-
-.login-form label span {
-  color: #bd5b37;
-}
-
-.login-form input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 5px;
-  border: 0;
-  border-top: 1px solid #e3cfc7;
-  background-color: #f7f5f4;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
 }
 
 .login-buttons {
@@ -163,12 +140,12 @@ main h1 {
 }
 
 .login-buttons button {
-  width: 68px;
-  padding: 4px;
+  width: 84px;
+  padding: 7px;
   border: 1px solid #9c7d72;
   border-radius: 3px;
-  background-color: #d7beb4;  
-  font-size: 10px;
+  background-color: #d7beb4;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -178,9 +155,9 @@ main h1 {
 
 .login-links a {
   display: block;
-  margin-top: 4px;
+  margin-top: 5px;
   color: #5799bd;
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
