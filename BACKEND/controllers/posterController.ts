@@ -4,7 +4,16 @@ import { prisma } from "../src/generated/prisma/prisma.js";
 class PosterController {
   getPosters = async (_req: Request, res: Response) => {
     try {
-      const posters = await prisma.posters.findMany();
+      const posters = await prisma.posters.findMany({
+        // Tager hver plakats genrer med (via koblingstabellen genrePosterRel)
+        include: {
+          genreRelations: {
+            include: {
+              genre: true,
+            },
+          },
+        },
+      });
       return res.status(200).json(posters);
     } catch (error) {
       console.error(error);
