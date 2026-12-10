@@ -1,4 +1,6 @@
 import { initNavigation } from "./Controller/navigationController.js";
+// Henter funktionen, der lytter efter klik på hjerterne
+import { initFavorites } from "./Controller/favoriteController.js";
 
 const app = document.querySelector("#app");
 
@@ -16,3 +18,5 @@ app.innerHTML = `
 `;
 
 initNavigation();
+// Starter lytteren på hjerte-knapperne (kun én gang, når siden åbner)
+initFavorites();

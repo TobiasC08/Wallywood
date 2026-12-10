@@ -1,4 +1,5 @@
 import { showGenreMenu } from "./genreMenuView.js";
+import { showHeartButton } from "./favoriteView.js";
 
 // Bygger kun plakatkortene (bruges igen, når der sorteres)
 export const showPosterCards = (posters) => {
@@ -18,7 +19,7 @@ export const showPosterCards = (posters) => {
         <p>Kr. ${price}</p>
         <!-- Knapperne gør ikke noget endnu -->
         <button class="cart-button">Læg i kurv</button>
-        <button class="heart-button">♡</button>
+        ${showHeartButton(poster.id, poster.name)}
       </article>
     `;
   }

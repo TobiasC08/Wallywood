@@ -1,3 +1,4 @@
+import { showFavoriteLinks } from "./favoriteView.js";
 // Bygger genre-menuen til venstre (bruges på både plakatsiden og detaljesiden)
 // activeId = id'et på den genre, der skal være orange (eller null, hvis ingen)
 export const showGenreMenu = (genres, activeId) => {
@@ -18,6 +19,7 @@ export const showGenreMenu = (genres, activeId) => {
       <h3>Genre</h3>
       <ul>${genreLinks}</ul>
       <h3>Favoritter</h3>
+      <ul id="favoriteList">${showFavoriteLinks()}</ul>
     </aside>
   `;
 };

@@ -470,6 +470,15 @@ nav a:hover {
   color: #bd5b37;
 }
 
+/* ---------- Likede plakater ---------- */
+
+/* Et liket hjerte er orange med hvidt, fyldt hjerte (som i designet) */
+.heart-button.liked {
+  border-color: #bd5b37;
+  background-color: #d0714b;
+  color: white;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;
