@@ -460,6 +460,18 @@ main h1 {
   font-size: 11px;
 }
 
+/* Falmet baggrundsbillede bag de 4 kort (som i designet) */
+.home-posters {
+  padding: 10px;
+  /* Et hvidt, gennemsigtigt lag ovenpå billedet gør det falmet */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url("../img/filmrulle.jpg");
+  /* Billedet fylder hele området og er centreret */
+  background-size: cover;
+  background-position: center;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;
