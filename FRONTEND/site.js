@@ -1,6 +1,8 @@
 import { initNavigation } from "./Controller/navigationController.js";
 // Henter funktionen, der lytter efter klik på hjerterne
 import { initFavorites } from "./Controller/favoriteController.js";
+// Henter funktionen, der lytter efter klik på "Læg i kurv"
+import { initCart } from "./Controller/cartController.js";
 
 const app = document.querySelector("#app");
 
@@ -18,5 +20,5 @@ app.innerHTML = `
 `;
 
 initNavigation();
-// Starter lytteren på hjerte-knapperne (kun én gang, når siden åbner)
 initFavorites();
+initCart();

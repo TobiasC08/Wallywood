@@ -1,3 +1,6 @@
+// NYT: henter kurv-ikonet
+import { showCartIcon } from "./cartView.js";
+
 export const showNavigation = (currentPage) => {
   const homeClass = currentPage === "#home" ? "active" : "";
   const postersClass =
@@ -13,6 +16,7 @@ export const showNavigation = (currentPage) => {
       <a class="${aboutClass}" href="#about">Om os</a>
       <a class="${contactClass}" href="#contact">Kontakt os</a>
       <a class="${loginClass}" href="#login">Login</a>
+      ${showCartIcon()}
     </nav>
   `;
 };

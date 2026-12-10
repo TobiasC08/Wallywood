@@ -1,13 +1,13 @@
 // Henter favoritterne fra localStorage
 // Hvis der ikke er gemt noget endnu, gives en tom liste
 export const getFavorites = () => {
-  const text = localStorage.getItem("favorites");
+  const text = localStorage.getItem("wallywood-favorites");
   return text ? JSON.parse(text) : [];
 };
 
 // Gemmer favoritterne i localStorage (som tekst)
 export const saveFavorites = (favorites) => {
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+  localStorage.setItem("wallywood-favorites", JSON.stringify(favorites));
 };
 
 // Tjekker om en plakat er liket (true eller false)

@@ -479,6 +479,29 @@ nav a:hover {
   color: white;
 }
 
+/* ---------- Kurv-ikonet i menuen ---------- */
+
+.cart-icon {
+  font-size: 14px;
+}
+
+/* Tallet er en lille orange "boble" */
+#cartCount {
+  display: inline-block;
+  min-width: 16px;
+  padding: 1px 4px;
+  border-radius: 8px;
+  background-color: #bd5b37;
+  color: white;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Teksten "Ingen favoritter endnu" skal have samme størrelse som links */
+.poster-filters li {
+  font-size: 12px;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;

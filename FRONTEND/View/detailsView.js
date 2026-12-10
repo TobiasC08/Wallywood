@@ -1,5 +1,6 @@
 import { showGenreMenu } from "./genreMenuView.js";
 import { showHeartButton } from "./favoriteView.js";
+import { showCartButton } from "./cartView.js";
 
 // Bygger detaljesiden for én plakat
 export const showPosterDetails = (genres, poster) => {
@@ -19,7 +20,7 @@ export const showPosterDetails = (genres, poster) => {
           <p>Varenummer (SKU): ${poster.id}</p>
           <p class="poster-details-price">Pris: ${price} DKK</p>
           <!-- Knapperne gør ikke noget endnu -->
-          <button class="cart-button">Læg i kurv</button>
+          ${showCartButton(poster.id, poster.name, poster.price)}
           ${showHeartButton(poster.id, poster.name)}
         </div>
 
