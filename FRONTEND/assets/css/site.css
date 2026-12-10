@@ -449,6 +449,27 @@ main h1 {
   background-position: center;
 }
 
+/* ---------- Hover-effekter (når musen er over) ---------- */
+
+/* Menu-links bliver orange */
+nav a:hover {
+  color: #bd5b37;
+}
+
+/* Knapperne bliver orange med hvid tekst */
+.home-card-info .button:hover,
+.cart-button:hover,
+.heart-button:hover {
+  border-color: #bd5b37;
+  background-color: #d0714b;
+  color: white;
+}
+
+/* Genre-links bliver orange */
+.poster-filters a:hover {
+  color: #bd5b37;
+}
+
 @media (max-width: 600px) {
   #app {
     width: 100%;
